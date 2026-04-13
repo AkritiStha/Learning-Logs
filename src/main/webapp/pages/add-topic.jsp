@@ -13,9 +13,20 @@
 
 <%
     User userObj = (User) session.getAttribute("user");
+    if (userObj == null) {
+        response.sendRedirect("login");
+        return;
+    }
     int userId = userObj.getId();
+
+    String errorMsg = (String) request.getAttribute("error");
+    String successMsg = (String) request.getAttribute("success");
 %>
 <body>
+<div style="color: red;"><%= errorMsg != null ? errorMsg : "" %></div>
+<div style="color: green;"><%= successMsg != null ? successMsg : "" %></div>
+<a href="dashboard">Back to Dashboard</a>
+<br><br>
 <form method="post" action="topic">
     <input type="hidden" value="add" name="action">
     <label> Enter the topic name</label><br>

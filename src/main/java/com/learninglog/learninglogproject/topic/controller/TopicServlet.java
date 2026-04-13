@@ -12,23 +12,41 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.List;
 
-
 @WebServlet("/topic")
 public class TopicServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getParameter("action");
 
-//        if(action.equals("list")){
         if("list".equals(action)){
             try {
                 List<Topic> topicList = TopicDao.fetchTopics();
-                req.setAttribute("topics", topicList);
-            } catch (Exception e) {
-                req.setAttribute("error", "Unable to fetch");
+                req.setAttribute("topics",topicList);
+
+            }catch (Exception e){
+                req.setAttribute("error","Unable to fetch ");
             }
             req.getRequestDispatcher("pages/topic-list.jsp").forward(req,resp);
         }
+        if("edit".equals(action)){
+            TopicDao dao = new TopicDao();
+            try{
+                int id = Integer.parseInt(req.getParameter("id"));
+                Topic topicObjById = dao.fetchTopicById(id);
+                if(topicObjById == null){
+                    req.setAttribute("error", "Unable to fetch topic by this id.");
+                    req.getRequestDispatcher("pages/topic-list.jsp").forward(req, resp);
+
+                }else {
+                    req.setAttribute("topic", topicObjById);
+                    req.getRequestDispatcher("pages/edit-topic.jsp");
+                }
+
+            }catch (Exception e){
+
+            }
+        }
+
         req.getRequestDispatcher("pages/add-topic.jsp").forward(req,resp);
     }
 
@@ -41,6 +59,7 @@ public class TopicServlet extends HttpServlet {
             int userId = Integer.parseInt(req.getParameter("userId"));
             Timestamp createdAt = new Timestamp(System.currentTimeMillis());
             Timestamp updatedDate = createdAt;
+
             Topic topicObj = new Topic();
             topicObj.setName(topicName);
             topicObj.setUserId(userId);
@@ -58,8 +77,8 @@ public class TopicServlet extends HttpServlet {
                 req.getRequestDispatcher("pages/add-topic.jsp").forward(req,rest);
             }
             catch (Exception e){
-            }
 
+            }
             // Call the topic dao
 
 

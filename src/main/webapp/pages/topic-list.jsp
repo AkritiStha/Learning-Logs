@@ -19,10 +19,10 @@ Topic List
     <c:forEach var="t" items="${topics}">
         <tr>
 
-            <td>${t.getId()}</td>
-            <td>${t.getname()}</td>
-            <td>${t.getUserId()}</td>
-            <td>${t.getCreatedAt()}</td>
+            <td>${t.id}</td>
+            <td>${t.name}</td>
+            <td>${t.userId}</td>
+            <td>${t.createdAt}</td>
             <td>
                 <a href="topic?action=edit&id=${t.getId()}">Edit</a> |
                 <a href="topic?action=delete&id=${t.getId()}">Delete</a>

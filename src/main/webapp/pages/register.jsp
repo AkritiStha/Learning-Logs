@@ -17,8 +17,13 @@ Register Page
     if(error == null){
         error="";
     }
+    String success = (String) request.getAttribute("success");
+    if(success == null){
+        success="";
+    }
 %>
-<%= error %>
+<div style="color: red;"><%= error %></div>
+<div style="color: green;"><%= success %></div>
 
     <form method="post" action="register">
         <div class="input-fields">

@@ -35,6 +35,7 @@ Dashboard Page
         </div>
     </form>
     
-    <a href="login">Logout</a>
+    <br><a href="topic">Add Topic</a> | <a href="topic?action=list">View Topics</a><br><br><a href="login">Logout</a>
 </body>
 </html>
+
