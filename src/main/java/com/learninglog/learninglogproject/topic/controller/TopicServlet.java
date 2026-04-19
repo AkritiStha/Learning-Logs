@@ -34,14 +34,13 @@ public class TopicServlet extends HttpServlet {
                 int id = Integer.parseInt(req.getParameter("id"));
                 Topic topicObjById = dao.fetchTopicById(id);
                 if(topicObjById == null){
-                    req.setAttribute("error", "Unable to fetch topic by this id.");
-                    req.getRequestDispatcher("pages/topic-list.jsp").forward(req, resp);
+                    req.setAttribute("error","Unable to fetch topic by this id");
+                    req.getRequestDispatcher("pages/topic-list.jsp").forward(req,resp);
 
                 }else {
-                    req.setAttribute("topic", topicObjById);
-                    req.getRequestDispatcher("pages/edit-topic.jsp");
+                    req.setAttribute("topic",topicObjById);
+                    req.getRequestDispatcher("pages/edit-topic.jsp").forward(req,resp);
                 }
-
             }catch (Exception e){
 
             }
@@ -51,12 +50,14 @@ public class TopicServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse rest){
+    protected void doPost(HttpServletRequest req, HttpServletResponse rest)
+            throws ServletException, IOException{
         String  action = req.getParameter("action");
 
-        if(action=="add"){
+        if("add".equals(action)){
+            System.out.println(action);
             String topicName = req.getParameter("topic-name");
-            int userId = Integer.parseInt(req.getParameter("userId"));
+            int userId = Integer.parseInt(req.getParameter("userid"));
             Timestamp createdAt = new Timestamp(System.currentTimeMillis());
             Timestamp updatedDate = createdAt;
 
@@ -74,13 +75,33 @@ public class TopicServlet extends HttpServlet {
                 else {
                     req.setAttribute("error","Something went wrong");
                 }
-                req.getRequestDispatcher("pages/add-topic.jsp").forward(req,rest);
+//                req.getRequestDispatcher("pages/add-topic.jsp").forward(req,rest);
             }
             catch (Exception e){
+                e.printStackTrace();
+                req.setAttribute("error","Something went wrong"+e.getMessage());
+//                req.getRequestDispatcher("pages/add-topic.jsp").forward(req,rest);
 
             }
-            // Call the topic dao
+            req.getRequestDispatcher("pages/add-topic.jsp").forward(req,rest);
 
+        }
+
+        if("edit".equals(action)){
+            int id = Integer.parseInt(req.getParameter("id"));
+            String name = req.getParameter("name");
+            try{
+                TopicDao dao = new TopicDao();
+                boolean result = dao.updateTopic(id, name);
+                if(result){
+                    rest.sendRedirect("/topic?action=list");
+                }else {
+                    req.setAttribute("error","Something went wrong");
+                }
+            }catch (Exception e){
+                req.setAttribute("error",e.getMessage());
+            }
+            req.getRequestDispatcher("pages/edit-topic.jsp").forward(req,rest);
 
         }
     }

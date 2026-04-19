@@ -31,7 +31,7 @@
     <input type="hidden" value="add" name="action">
     <label> Enter the topic name</label><br>
     <label>User Id</label>
-    <input type="text" value="<%=userId%>" name="userid" disabled>
+    <input type="text" value="<%=userId%>" name="userid" readonly>
     <input type="text" name="topic-name">
     <button>Submit</button>
 

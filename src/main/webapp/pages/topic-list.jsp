@@ -6,6 +6,8 @@
     <title>Title</title>
 </head>
 <body>
+${error}
+${success}
 Topic List
 <table border="1">
     <tr>
@@ -24,8 +26,8 @@ Topic List
             <td>${t.userId}</td>
             <td>${t.createdAt}</td>
             <td>
-                <a href="topic?action=edit&id=${t.getId()}">Edit</a> |
-                <a href="topic?action=delete&id=${t.getId()}">Delete</a>
+                <a href="topic?action=edit&id=${obj.getId()}">Edit</a> |
+                <a href="topic?action=delete&id=${obj.getId()}">Delete</a>
             </td>
         </tr>
     </c:forEach>
